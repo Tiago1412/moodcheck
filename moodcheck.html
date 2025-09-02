@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MoodCheck — Teste</title>
+<style>
+  body{margin:0;background:#0f1724;color:#fff;font-family:sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px}
+  .frame{max-width:420px;width:100%;background:#1b2235;border-radius:16px;padding:18px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+  h1{margin:0 0 8px;font-size:18px}
+  p{margin:0 0 12px;font-size:14px;color:#aaa}
+  .card{margin-bottom:12px}
+  .options{display:grid;gap:10px}
+  button.opt{background:#2b3550;border:0;color:#fff;padding:12px;border-radius:10px;cursor:pointer;font-size:15px}
+  button.opt:active{transform:scale(.98)}
+  .hidden{display:none}
+  .result{text-align:center}
+  .final{text-align:center;padding:16px}
+</style>
+</head>
+<body>
+<div class="frame">
+  <h1>MoodCheck — Survey App</h1>
+  <p>Teste de protótipo — responda como se fosse uma pesquisa.</p>
+
+  <!-- Etapa 1 -->
+  <div id="step1" class="card">
+    <p>Como você se sente agora?</p>
+    <div class="options" id="options1"></div>
+  </div>
+
+  <!-- Resultado frase -->
+  <div id="result1" class="card hidden result">
+    <div id="phrase1"></div>
+    <button id="next1">Próxima</button>
+  </div>
+
+  <!-- Etapa 2 -->
+  <div id="step2" class="card hidden">
+    <p>Se pudéssemos estar juntos hoje, o que você escolheria?</p>
+    <div class="options" id="options2"></div>
+  </div>
+
+  <div id="result2" class="card hidden result">
+    <div id="phrase2"></div>
+    <button id="next2">Mais uma</button>
+  </div>
+
+  <!-- Etapa 3 -->
+  <div id="step3" class="card hidden">
+    <p>Mesmo à distância, como gostaria de mandar carinho?</p>
+    <div class="options" id="options3"></div>
+  </div>
+
+  <!-- Final -->
+  <div id="final" class="final hidden">
+    <div style="font-size:40px">💌</div>
+    <h2 id="finalMsg"></h2>
+    <p id="finalSub"></p>
+    <button onclick="location.reload()">Reiniciar</button>
+  </div>
+</div>
+
+<script>
+const targetName = "amor";
+
+// Frases etapa 1
+const moods = {
+  "Feliz":"Adoro saber que você tá feliz — isso me anima também.",
+  "Cansada":"Queria poder estar aí cuidando de você hoje.",
+  "Com saudades":"Eu também estou, e muito — mesmo de longe.",
+  "Animada":"Sua energia é contagiante, mesmo de longe."
+};
+
+// Frases etapa 2
+const wishes = {
+  "Abraço longo":"Seria o melhor do mundo se pudéssemos agora.",
+  "Assistir algo juntos":"Mesmo separados, penso nisso com você.",
+  "Passear":"Vai ficar pra depois, mas já to planejando.",
+  "Comer algo juntos":"Ainda vamos ter esse momento logo."
+};
+
+// Frases etapa 3
+const distance = {
+  "Um áudio de boa noite":"Prometo sempre te mandar com carinho.",
+  "Uma mensagem surpresa":"Essa aqui já é uma delas 💕",
+  "Uma chamada rápida":"Mesmo pequena, já faz meu dia melhor.",
+  "Um emoji especial":"💖 sempre pra você."
+};
+
+// Final
+const finalMessage = `Obrigado por testar, ${targetName}.`;
+const finalSub = "Esse app era só uma surpresa pra lembrar que mesmo não podendo estar aí hoje, eu tô pensando em você o tempo todo 💕";
+
+// DOM refs
+const step1=document.getElementById('step1');
+const result1=document.getElementById('result1');
+const phrase1=document.getElementById('phrase1');
+const next1=document.getElementById('next1');
+
+const step2=document.getElementById('step2');
+const result2=document.getElementById('result2');
+const phrase2=document.getElementById('phrase2');
+const next2=document.getElementById('next2');
+
+const step3=document.getElementById('step3');
+const final=document.getElementById('final');
+const finalMsg=document.getElementById('finalMsg');
+const finalSubEl=document.getElementById('finalSub');
+
+// Helpers
+function createOptions(container, dict, cb){
+  container.innerHTML="";
+  for(let k in dict){
+    let btn=document.createElement("button");
+    btn.className="opt";btn.textContent=k;
+    btn.onclick=()=>cb(k,dict[k]);
+    container.appendChild(btn);
+  }
+}
+
+// Etapa1
+createOptions(document.getElementById('options1'), moods, (k,v)=>{
+  step1.classList.add("hidden");
+  phrase1.textContent=v;
+  result1.classList.remove("hidden");
+});
+next1.onclick=()=>{
+  result1.classList.add("hidden");
+  step2.classList.remove("hidden");
+};
+
+// Etapa2
+createOptions(document.getElementById('options2'), wishes, (k,v)=>{
+  step2.classList.add("hidden");
+  phrase2.textContent=v;
+  result2.classList.remove("hidden");
+});
+next2.onclick=()=>{
+  result2.classList.add("hidden");
+  step3.classList.remove("hidden");
+};
+
+// Etapa3
+createOptions(document.getElementById('options3'), distance, (k,v)=>{
+  step3.classList.add("hidden");
+  finalMsg.textContent=finalMessage;
+  finalSubEl.textContent=v+" — "+finalSub;
+  final.classList.remove("hidden");
+});
+</script>
+</body>
+</html>
